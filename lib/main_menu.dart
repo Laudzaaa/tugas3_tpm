@@ -1,0 +1,99 @@
+// lib/pages/main_menu.dart
+import 'package:flutter/material.dart';
+import 'package:tugas3_tpm/hitung_jumlah.dart';
+import 'package:tugas3_tpm/hitung_piramid.dart'; // Sekarang menu piramid
+import 'package:tugas3_tpm/stopwatch.dart';
+import 'package:tugas3_tpm/penjumlahan_pengurangan.dart';
+import 'jenis_bilangan.dart';
+
+class MainMenu extends StatelessWidget {
+  const MainMenu({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Color(0xFFE0C3FC), Color(0xFF8EC5FC)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 40),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _buildMenuButton(
+                context,
+                label: "Stopwatch",
+                icon: Icons.timer,
+                page: StopwatchPage(),
+              ),
+              _buildMenuButton(
+                context,
+                label: "Jenis Bilangan",
+                icon: Icons.calculate,
+                page: JenisBilanganPage(),
+              ),
+              _buildMenuButton(
+                context,
+                label: "Penjumlahan & Pengurangan",
+                icon: Icons.calculate,
+                page: PenjumlahanPenguranganPage(),
+              ),
+              _buildMenuButton(
+                context,
+                label: "Hitung Jumlah Angka",
+                icon: Icons.calculate,
+                page: HitungJumlahAngkaPage(),
+              ),
+              _buildMenuButton(
+                context,
+                label: "Hitung Luas & Volume Piramid",
+                icon: Icons.account_balance,
+                page: HitungPiramidPage(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMenuButton(BuildContext context,
+      {required String label, required IconData icon, required Widget page}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: SizedBox(
+        width: double.infinity,
+        height: 55,
+        child: ElevatedButton.icon(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => page),
+            );
+          },
+          icon: Icon(icon),
+          label: Text(
+            label,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.white,
+            foregroundColor: const Color.fromARGB(255, 81, 62, 100),
+            elevation: 4,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
