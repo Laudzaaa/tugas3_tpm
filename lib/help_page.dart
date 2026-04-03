@@ -83,7 +83,7 @@ class HelpPage extends StatelessWidget {
       padding: const EdgeInsets.all(20.0),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFFE0C3FC), Color(0xFF8EC5FC)],
+          colors: [Color(0xFFE3F2FD), Color(0xFF90CAF9)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -96,7 +96,7 @@ class HelpPage extends StatelessWidget {
             style: GoogleFonts.poppins(
               fontSize: 22,
               fontWeight: FontWeight.bold,
-              color: Colors.deepPurple,
+              color: const Color(0xFF1565C0),
             ),
           ),
           const SizedBox(height: 20),
@@ -121,14 +121,14 @@ class HelpPage extends StatelessWidget {
                             style: GoogleFonts.poppins(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
-                                color: Colors.deepPurple),
+                                color: const Color(0xFF1565C0)),
                           ),
                           children: List.generate(
                             item['steps'].length,
                             (i) => ListTile(
                               leading: const Icon(
                                 Icons.check_circle_outline,
-                                color: Colors.deepPurple,
+                                color: Color(0xFF1E88E5),
                               ),
                               title: Text(
                                 item['steps'][i],
@@ -154,7 +154,6 @@ class HelpPage extends StatelessWidget {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.deepPurple,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 30.0,
                       vertical: 20.0,

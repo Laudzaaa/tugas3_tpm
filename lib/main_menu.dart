@@ -4,6 +4,9 @@ import 'package:tugas3_tpm/hitung_jumlah.dart';
 import 'package:tugas3_tpm/hitung_piramid.dart'; // Sekarang menu piramid
 import 'package:tugas3_tpm/stopwatch.dart';
 import 'package:tugas3_tpm/penjumlahan_pengurangan.dart';
+import 'package:tugas3_tpm/usia_page.dart';
+import 'package:tugas3_tpm/wetonhari_page.dart';
+import 'package:tugas3_tpm/konversitahun_page.dart';
 import 'jenis_bilangan.dart';
 
 class MainMenu extends StatelessWidget {
@@ -14,50 +17,64 @@ class MainMenu extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFFE0C3FC), Color(0xFF8EC5FC)],
+          colors: [Color(0xFFE3F2FD), Color(0xFF90CAF9)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
       ),
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 40),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildMenuButton(
-                context,
-                label: "Stopwatch",
-                icon: Icons.timer,
-                page: StopwatchPage(),
-              ),
-              _buildMenuButton(
-                context,
-                label: "Jenis Bilangan",
-                icon: Icons.calculate,
-                page: JenisBilanganPage(),
-              ),
-              _buildMenuButton(
-                context,
-                label: "Penjumlahan & Pengurangan",
-                icon: Icons.calculate,
-                page: PenjumlahanPenguranganPage(),
-              ),
-              _buildMenuButton(
-                context,
-                label: "Hitung Jumlah Angka",
-                icon: Icons.calculate,
-                page: HitungJumlahAngkaPage(),
-              ),
-              _buildMenuButton(
-                context,
-                label: "Hitung Luas & Volume Piramid",
-                icon: Icons.account_balance,
-                page: HitungPiramidPage(),
-              ),
-            ],
+      child: ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 24),
+        children: [
+          _buildMenuButton(
+            context,
+            label: "Stopwatch",
+            icon: Icons.timer,
+            page: StopwatchPage(),
           ),
-        ),
+          _buildMenuButton(
+            context,
+            label: "Jenis Bilangan",
+            icon: Icons.calculate,
+            page: JenisBilanganPage(),
+          ),
+          _buildMenuButton(
+            context,
+            label: "Penjumlahan & Pengurangan",
+            icon: Icons.calculate,
+            page: PenjumlahanPenguranganPage(),
+          ),
+          _buildMenuButton(
+            context,
+            label: "Hitung Jumlah Angka",
+            icon: Icons.calculate,
+            page: HitungJumlahAngkaPage(),
+          ),
+          _buildMenuButton(
+            context,
+            label: "Hitung Luas & Volume Piramid",
+            icon: Icons.account_balance,
+            page: HitungPiramidPage(),
+          ),
+          _buildMenuButton(
+            context,
+            label: "Cek Usia",
+            icon: Icons.cake,
+            page: UsiaPage(),
+          ),
+          _buildMenuButton(
+            context,
+            label: "Cek Hari & Weton",
+            icon: Icons.calendar_today,
+            page: WetonHariPage(),
+          ),
+          _buildMenuButton(
+            context,
+            label: "Konversi Tahun",
+            icon: Icons.swap_horiz,
+            page: YearConverterPage(),
+          ),
+          const SizedBox(height: 12),
+        ],
       ),
     );
   }
@@ -86,11 +103,12 @@ class MainMenu extends StatelessWidget {
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.white,
-            foregroundColor: const Color.fromARGB(255, 81, 62, 100),
+            foregroundColor: const Color(0xFF1565C0),
             elevation: 4,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(15),
             ),
+            side: const BorderSide(color: Color(0xFF1565C0), width: 1.2),
           ),
         ),
       ),

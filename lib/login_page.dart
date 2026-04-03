@@ -34,14 +34,14 @@ class _LoginPageState extends State<LoginPage> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text("Login Gagal"),
-          content: Text("Username atau password salah!"),
+          title: const Text("Login Gagal"),
+          content: const Text("Username atau password salah!"),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: Text("Kembali"),
+              child: const Text("Kembali"),
             ),
           ],
         );
@@ -51,86 +51,101 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    const bluePrimary = Color(0xFF1565C0);
+    const blueLight = Color(0xFFE3F2FD);
+
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.deepPurple.shade700,
-              Colors.deepPurple.shade200,
+              Color(0xFF1565C0),
+              Color(0xFFE3F2FD),
             ],
           ),
         ),
         child: Center(
           child: Card(
-            color: const Color.fromARGB(255, 255, 255, 255),
-            
+            color: Colors.white,
             elevation: 5,
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             child: Padding(
-              padding: EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20),
               child: SizedBox(
                 width: 300,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
+                    const Text(
                       "LOGIN",
                       style: TextStyle(
-                        fontFamily: 'sans-serif',
                         fontWeight: FontWeight.bold,
                         fontSize: 26,
+                        color: Color(0xFF1565C0),
                       ),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     TextField(
                       controller: _usernameController,
                       decoration: InputDecoration(
                         labelText: "Username",
-                        labelStyle: TextStyle(
-                          color: const Color.fromARGB(255, 52, 1, 61),
-                        ),
+                        prefixIcon: const Icon(Icons.person),
                         filled: true,
-                        fillColor: const Color.fromARGB(255, 254, 254, 253),
+                        fillColor: blueLight,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        prefixIcon: Icon(Icons.person),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: const BorderSide(color: bluePrimary),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: const BorderSide(
+                            color: bluePrimary,
+                            width: 2,
+                          ),
+                        ),
                       ),
                     ),
-                    SizedBox(height: 15),
+                    const SizedBox(height: 15),
                     TextField(
                       controller: _passwordController,
                       decoration: InputDecoration(
                         labelText: "Password",
-                        labelStyle: TextStyle(
-                          color: const Color.fromARGB(255, 52, 1, 61),
-                        ),
+                        prefixIcon: const Icon(Icons.lock),
                         filled: true,
-                        fillColor: const Color.fromARGB(255, 255, 255, 255),
+                        fillColor: blueLight,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        prefixIcon: Icon(Icons.lock),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: const BorderSide(color: bluePrimary),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: const BorderSide(
+                            color: bluePrimary,
+                            width: 2,
+                          ),
+                        ),
                       ),
                       obscureText: true,
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     ElevatedButton(
                       onPressed: _login,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color.fromARGB(255, 84, 24, 92),
-                        foregroundColor:
-                            const Color.fromARGB(255, 255, 255, 255),
-                        minimumSize: Size(double.infinity, 50),
+                        minimumSize: const Size(double.infinity, 50),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: Text(
+                      child: const Text(
                         "LOGIN",
                         style: TextStyle(
                           fontSize: 14,

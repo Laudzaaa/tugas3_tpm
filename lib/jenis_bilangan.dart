@@ -10,12 +10,10 @@ class JenisBilanganPage extends StatefulWidget {
 class _JenisBilanganPageState extends State<JenisBilanganPage> {
   final TextEditingController _controller = TextEditingController();
 
-  // Variabel hasil terpisah
   String _result = '';
   String _primeResult = '';
+  String _parityResult = '';
   String _decimalResult = '';
-  String _numberTypeResult = '';
-  String _cacahResult = '';
 
   // Cek bilangan prima
   bool _isPrime(int number) {
@@ -26,30 +24,16 @@ class _JenisBilanganPageState extends State<JenisBilanganPage> {
     return true;
   }
 
-  // Jenis bilangan bulat
-  String _getNumberType(int number) {
-    if (number > 0) {
-      return 'Bulat Positif';
-    } else if (number < 0) {
-      return 'Bulat Negatif';
-    } else {
-      return 'Cacah';
-    }
+  String _getParity(int number) {
+    return number % 2 == 0 ? 'Genap' : 'Ganjil';
   }
 
-  // Cek apakah desimal
-  bool _isDecimal(String value) {
-    return value.contains('.');
-  }
-
-  // Proses pengecekan
   void _checkNumber() {
     setState(() {
       _result = '';
       _primeResult = '';
+      _parityResult = '';
       _decimalResult = '';
-      _numberTypeResult = '';
-      _cacahResult = '';
 
       String inputText = _controller.text;
 
@@ -64,22 +48,19 @@ class _JenisBilanganPageState extends State<JenisBilanganPage> {
         return;
       }
 
-      // Proses masing-masing hasil
-      _primeResult = inputValue % 1 == 0 && _isPrime(inputValue.toInt())
-          ? '$inputValue adalah bilangan Prima'
-          : '$inputValue bukan bilangan Prima';
+      if (inputValue % 1 != 0) {
+        _decimalResult = '$inputValue adalah bilangan Desimal';
+        _parityResult = 'Ganjil/Genap hanya berlaku untuk bilangan bulat';
+        _primeResult = 'Bilangan prima hanya berlaku untuk bilangan bulat';
+        return;
+      }
 
-      _decimalResult = _isDecimal(inputText)
-          ? '$inputText adalah bilangan Desimal'
-          : '$inputText bukan bilangan Desimal';
-
-      _numberTypeResult = inputValue % 1 == 0
-          ? 'Jenis Bilangan: ${_getNumberType(inputValue.toInt())}'
-          : 'Jenis Bilangan: Desimal';
-
-      _cacahResult = inputValue % 1 == 0 && inputValue >= 0
-          ? '$inputValue adalah bilangan Cacah'
-          : '$inputValue bukan bilangan Cacah';
+      final number = inputValue.toInt();
+      _decimalResult = '$number bukan bilangan Desimal';
+      _parityResult = '$number adalah bilangan ${_getParity(number)}';
+      _primeResult = _isPrime(number)
+          ? '$number adalah bilangan Prima'
+          : '$number bukan bilangan Prima';
     });
   }
 
@@ -90,7 +71,8 @@ class _JenisBilanganPageState extends State<JenisBilanganPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline, size: 24, color: Colors.blue), // Ikon seragam
+          Icon(Icons.info_outline,
+              size: 24, color: Colors.blue), // Ikon seragam
           SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -107,31 +89,26 @@ class _JenisBilanganPageState extends State<JenisBilanganPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Jenis Bilangan'),
+        title: Text('Input Bilangan'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
-            // Input angka
             TextField(
               controller: _controller,
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
-                labelText: 'Masukkan angka',
+                labelText: 'Masukkan bilangan',
                 border: OutlineInputBorder(),
               ),
             ),
             SizedBox(height: 20),
-
-            // Tombol cek
             ElevatedButton(
               onPressed: _checkNumber,
-              child: Text('Cek Jenis Bilangan'),
+              child: Text('Cek Bilangan'),
             ),
             SizedBox(height: 20),
-
-            // Menampilkan hasil
             _result.isNotEmpty
                 ? Text(
                     _result,
@@ -144,14 +121,12 @@ class _JenisBilanganPageState extends State<JenisBilanganPage> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (_primeResult.isNotEmpty)
-                        _buildResultRow('Bilangan Prima: $_primeResult'),
                       if (_decimalResult.isNotEmpty)
                         _buildResultRow('Bilangan Desimal: $_decimalResult'),
-                      if (_numberTypeResult.isNotEmpty)
-                        _buildResultRow('Jenis Bilangan: $_numberTypeResult'),
-                      if (_cacahResult.isNotEmpty)
-                        _buildResultRow('Bilangan Cacah: $_cacahResult'),
+                      if (_parityResult.isNotEmpty)
+                        _buildResultRow('Ganjil/Genap: $_parityResult'),
+                      if (_primeResult.isNotEmpty)
+                        _buildResultRow('Bilangan Prima: $_primeResult'),
                     ],
                   ),
           ],

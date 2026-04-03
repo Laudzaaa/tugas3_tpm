@@ -24,7 +24,7 @@ class MemberPage extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFFE0C3FC), Color(0xFF8EC5FC)],
+            colors: [Color(0xFFE3F2FD), Color(0xFF90CAF9)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -66,7 +66,7 @@ class MemberPage extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
-                                color: Color.fromARGB(255, 61, 45, 94),
+                                color: Color(0xFF1565C0),
                               ),
                             ),
                             const SizedBox(height: 6),
@@ -74,7 +74,7 @@ class MemberPage extends StatelessWidget {
                               'NIM: ${member['nim']}',
                               style: const TextStyle(
                                 fontSize: 16,
-                                color: Color.fromARGB(255, 81, 62, 100),
+                                color: Color(0xFF1E88E5),
                               ),
                             ),
                           ],
