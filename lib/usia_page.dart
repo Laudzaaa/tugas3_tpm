@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'help_page.dart';
 
 class UsiaPage extends StatefulWidget {
   const UsiaPage({super.key});
@@ -11,6 +13,8 @@ class _UsiaPageState extends State<UsiaPage> {
   final TextEditingController _ctrlTanggal = TextEditingController();
   final TextEditingController _ctrlBulan = TextEditingController();
   final TextEditingController _ctrlTahun = TextEditingController();
+  int _jamLahir = 0;
+  int _menitLahir = 0;
 
   String _hasil = '';
   String? _error;
@@ -23,6 +27,114 @@ class _UsiaPageState extends State<UsiaPage> {
     super.dispose();
   }
 
+  void _showHourPicker() {
+    final initialHour = _jamLahir;
+    final controller = FixedExtentScrollController(initialItem: initialHour);
+    int selectedHour = initialHour;
+
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) {
+        return SafeArea(
+          child: SizedBox(
+            height: 260,
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Batal'),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _jamLahir = selectedHour;
+                        });
+                        Navigator.pop(context);
+                      },
+                      child: const Text('Pilih'),
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: CupertinoPicker(
+                    scrollController: controller,
+                    itemExtent: 40,
+                    onSelectedItemChanged: (index) {
+                      selectedHour = index;
+                    },
+                    children: List.generate(
+                      24,
+                      (index) => Center(
+                        child: Text(index.toString().padLeft(2, '0')),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _showMinutePicker() {
+    final initialMinute = _menitLahir;
+    final controller = FixedExtentScrollController(initialItem: initialMinute);
+    int selectedMinute = initialMinute;
+
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) {
+        return SafeArea(
+          child: SizedBox(
+            height: 260,
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Batal'),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _menitLahir = selectedMinute;
+                        });
+                        Navigator.pop(context);
+                      },
+                      child: const Text('Pilih'),
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: CupertinoPicker(
+                    scrollController: controller,
+                    itemExtent: 40,
+                    onSelectedItemChanged: (index) {
+                      selectedMinute = index;
+                    },
+                    children: List.generate(
+                      60,
+                      (index) => Center(
+                        child: Text(index.toString().padLeft(2, '0')),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   void _hitung() {
     setState(() {
       _error = null;
@@ -32,6 +144,8 @@ class _UsiaPageState extends State<UsiaPage> {
     final tanggal = int.tryParse(_ctrlTanggal.text.trim());
     final bulan = int.tryParse(_ctrlBulan.text.trim());
     final tahun = int.tryParse(_ctrlTahun.text.trim());
+    final jam = _jamLahir;
+    final menit = _menitLahir;
 
     if (tanggal == null || bulan == null || tahun == null) {
       setState(() => _error = 'Masukkan tanggal, bulan, dan tahun yang valid!');
@@ -54,7 +168,7 @@ class _UsiaPageState extends State<UsiaPage> {
     }
 
     try {
-      final tanggalLahir = DateTime(tahun, bulan, tanggal);
+      final tanggalLahir = DateTime(tahun, bulan, tanggal, jam, menit);
 
       if (tanggalLahir.year != tahun ||
           tanggalLahir.month != bulan ||
@@ -73,6 +187,12 @@ class _UsiaPageState extends State<UsiaPage> {
       int umurBulan = sekarang.month - tanggalLahir.month;
       int umurHari = sekarang.day - tanggalLahir.day;
 
+      final sekarangMenit = sekarang.hour * 60 + sekarang.minute;
+      final lahirMenit = tanggalLahir.hour * 60 + tanggalLahir.minute;
+      if (sekarangMenit < lahirMenit) {
+        umurHari -= 1;
+      }
+
       if (umurHari < 0) {
         umurBulan -= 1;
         final hariBulanSebelumnya =
@@ -89,15 +209,21 @@ class _UsiaPageState extends State<UsiaPage> {
       final totalHari = selisih.inDays;
       final totalJam = selisih.inHours;
       final totalMenit = selisih.inMinutes;
+      final totalDetik = selisih.inSeconds;
+      final sisaJam = selisih.inHours % 24;
+      final sisaMenit = selisih.inMinutes % 60;
+      final sisaDetik = selisih.inSeconds % 60;
       final totalBulan = (umurTahun * 12) + umurBulan;
 
       setState(() {
-        _hasil = 'Tanggal Lahir: $tanggal/$bulan/$tahun\n\n'
-            'Usia saat ini: $umurTahun tahun, $umurBulan bulan, $umurHari hari\n\n'
+        _hasil =
+            'Tanggal Lahir: $tanggal/$bulan/$tahun pukul ${jam.toString().padLeft(2, '0')}:${menit.toString().padLeft(2, '0')}\n\n'
+            'Usia saat ini: $umurTahun tahun, $umurBulan bulan, $umurHari hari, $sisaJam jam, $sisaMenit menit, $sisaDetik detik\n\n'
             'Total bulan: $totalBulan\n'
             'Total hari: $totalHari\n'
             'Total jam: $totalJam\n'
-            'Total menit: $totalMenit';
+            'Total menit: $totalMenit\n'
+            'Total detik: $totalDetik';
       });
     } catch (e) {
       setState(() => _error = 'Error: ${e.toString()}');
@@ -109,6 +235,17 @@ class _UsiaPageState extends State<UsiaPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Cek Usia'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.help_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => HelpPage()),
+              );
+            },
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),
@@ -116,7 +253,7 @@ class _UsiaPageState extends State<UsiaPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'Masukkan tanggal lahir Anda (DD, MM, YYYY)',
+              'Masukkan tanggal lahir Anda (DD, MM, YYYY) serta jam dan menit lahir',
               style: TextStyle(fontSize: 14, color: Colors.black54),
             ),
             const SizedBox(height: 24),
@@ -148,6 +285,36 @@ class _UsiaPageState extends State<UsiaPage> {
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
                       labelText: 'Tahun',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: InkWell(
+                    onTap: _showHourPicker,
+                    borderRadius: BorderRadius.circular(10),
+                    child: InputDecorator(
+                      decoration: const InputDecoration(
+                        labelText: 'Jam Lahir',
+                      ),
+                      child: Text(_jamLahir.toString().padLeft(2, '0')),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: InkWell(
+                    onTap: _showMinutePicker,
+                    borderRadius: BorderRadius.circular(10),
+                    child: InputDecorator(
+                      decoration: const InputDecoration(
+                        labelText: 'Menit Lahir',
+                      ),
+                      child: Text(_menitLahir.toString().padLeft(2, '0')),
                     ),
                   ),
                 ),

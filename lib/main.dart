@@ -1,8 +1,10 @@
 // main.dart
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tugas3_tpm/home_page.dart';
 import 'package:tugas3_tpm/login_page.dart';
+import 'package:tugas3_tpm/routes/app_pages.dart';
 
 void main() {
   runApp(MyApp());
@@ -21,7 +23,7 @@ class MyApp extends StatelessWidget {
     const bluePrimary = Color(0xFF1565C0);
     const blueLight = Color(0xFFE3F2FD);
 
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -62,6 +64,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
+      getPages: AppPages.pages,
       home: FutureBuilder<bool>(
         future: checkLogin(),
         builder: (context, snapshot) {

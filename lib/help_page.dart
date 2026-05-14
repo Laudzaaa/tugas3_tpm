@@ -72,6 +72,30 @@ class HelpPage extends StatelessWidget {
         'Klik tombol "Hitung Luas" atau "Hitung Volume" untuk melihat hasil.'
       ]
     },
+    {
+      'title': 'Cek Usia',
+      'steps': [
+        'Pilih fitur Cek Usia dari Beranda.',
+        'Masukkan tanggal, bulan, dan tahun lahir Anda.',
+        'Klik tombol "Hitung Usia" untuk melihat hasil usia dalam tahun, bulan, dan hari.'
+      ]
+    },
+    {
+      'title': 'Cek Hari & Weton',
+      'steps': [
+        'Pilih fitur Cek Hari & Weton dari Beranda.',
+        'Masukkan tanggal, bulan, dan tahun yang ingin dicek.',
+        'Klik tombol "Cek Hari & Weton" untuk melihat hasil hari dan weton.'
+      ]
+    },
+    {
+      'title': 'Konversi Tahun',
+      'steps': [
+        'Pilih fitur Konversi Tahun dari Beranda.',
+        'Masukkan tanggal, bulan, dan tahun Masehi.',
+        'Klik tombol "Konversi Tahun" untuk melihat hasil Hijriah dan Saka.'
+      ]
+    },
   ];
 
   HelpPage({super.key});

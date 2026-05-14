@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'help_page.dart';
 
 class WetonHariPage extends StatefulWidget {
   const WetonHariPage({super.key});
@@ -97,6 +98,17 @@ class _WetonHariPageState extends State<WetonHariPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Cek Hari & Weton'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.help_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => HelpPage()),
+              );
+            },
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),

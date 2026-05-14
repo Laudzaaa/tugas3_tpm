@@ -1,5 +1,6 @@
 // lib/pages/main_menu.dart
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:tugas3_tpm/hitung_jumlah.dart';
 import 'package:tugas3_tpm/hitung_piramid.dart'; // Sekarang menu piramid
 import 'package:tugas3_tpm/stopwatch.dart';
@@ -7,6 +8,7 @@ import 'package:tugas3_tpm/penjumlahan_pengurangan.dart';
 import 'package:tugas3_tpm/usia_page.dart';
 import 'package:tugas3_tpm/wetonhari_page.dart';
 import 'package:tugas3_tpm/konversitahun_page.dart';
+import 'package:tugas3_tpm/routes/app_routes.dart';
 import 'jenis_bilangan.dart';
 
 class MainMenu extends StatelessWidget {
@@ -25,6 +27,12 @@ class MainMenu extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 24),
         children: [
+          _buildMenuButton(
+            context,
+            label: "Produk & Keranjang",
+            icon: Icons.shopping_bag_outlined,
+            onPressed: () => Get.toNamed(Routes.product),
+          ),
           _buildMenuButton(
             context,
             label: "Stopwatch",
@@ -80,19 +88,23 @@ class MainMenu extends StatelessWidget {
   }
 
   Widget _buildMenuButton(BuildContext context,
-      {required String label, required IconData icon, required Widget page}) {
+      {required String label,
+      required IconData icon,
+      Widget? page,
+      VoidCallback? onPressed}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: SizedBox(
         width: double.infinity,
         height: 55,
         child: ElevatedButton.icon(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => page),
-            );
-          },
+          onPressed: onPressed ??
+              () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => page!),
+                );
+              },
           icon: Icon(icon),
           label: Text(
             label,

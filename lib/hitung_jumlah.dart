@@ -1,5 +1,5 @@
 // lib/hitung_jumlah.dart
-// Menu: hitung total karakter dan jumlah angka (digit) di dalam input.
+// Menu: hitung total karakter dan jumlah angka di dalam input.
 
 import 'package:flutter/material.dart';
 
@@ -23,12 +23,10 @@ class _HitungJumlahAngkaPageState extends State<HitungJumlahAngkaPage> {
       }
 
       final totalChars = inputText.length;
-      final digitCount = inputText.runes
-          .where((r) => r >= 0x30 && r <= 0x39) // '0'..'9'
-          .length;
+      final numberCount =
+          RegExp(r'[-+]?\d+(?:[\.,]\d+)?').allMatches(inputText).length;
 
-      _result =
-          'Total karakter: $totalChars\nJumlah angka (digit): $digitCount';
+      _result = 'Total karakter: $totalChars\nJumlah angka: $numberCount';
     });
   }
 

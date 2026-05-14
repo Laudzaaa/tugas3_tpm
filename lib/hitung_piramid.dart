@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:math';
 // Menu: Hitung Luas & Volume Piramid
 
 class HitungPiramidPage extends StatefulWidget {
@@ -11,29 +12,39 @@ class HitungPiramidPage extends StatefulWidget {
 class _HitungPiramidPageState extends State<HitungPiramidPage> {
   final TextEditingController _alasController = TextEditingController();
   final TextEditingController _tinggiController = TextEditingController();
-  final TextEditingController _sisiController = TextEditingController();
   String _result = '';
+
+  double? _parsePositive(String text) {
+    final value = double.tryParse(text);
+    if (value == null || value <= 0) return null;
+    return value;
+  }
 
   void _hitungLuas() {
     setState(() {
-      final alas = double.tryParse(_alasController.text);
-      final sisi = double.tryParse(_sisiController.text);
-      if (alas == null || sisi == null) {
+      final alas = _parsePositive(_alasController.text);
+      final tinggi = _parsePositive(_tinggiController.text);
+      if (alas == null || tinggi == null) {
         _result = 'Input tidak valid. Masukkan angka yang benar.';
         return;
       }
+
+      // Tinggi sisi segitiga (apotema) dihitung otomatis dengan Pythagoras.
+      final sisi = sqrt((alas / 2) * (alas / 2) + tinggi * tinggi);
+
       // Luas permukaan piramid segiempat: luas alas + 4 * luas segitiga
       final luasAlas = alas * alas;
       final luasSegitiga = (alas * sisi) / 2;
       final luas = luasAlas + 4 * luasSegitiga;
-      _result = 'Luas permukaan: $luas';
+      _result =
+          'Tinggi sisi segitiga (otomatis): ${sisi.toStringAsFixed(2)} cm\nLuas permukaan: ${luas.toStringAsFixed(2)} cm²';
     });
   }
 
   void _hitungVolume() {
     setState(() {
-      final alas = double.tryParse(_alasController.text);
-      final tinggi = double.tryParse(_tinggiController.text);
+      final alas = _parsePositive(_alasController.text);
+      final tinggi = _parsePositive(_tinggiController.text);
       if (alas == null || tinggi == null) {
         _result = 'Input tidak valid. Masukkan angka yang benar.';
         return;
@@ -41,7 +52,7 @@ class _HitungPiramidPageState extends State<HitungPiramidPage> {
       // Volume piramid segiempat: 1/3 * luas alas * tinggi
       final luasAlas = alas * alas;
       final volume = (1 / 3) * luasAlas * tinggi;
-      _result = 'Volume: $volume';
+      _result = 'Volume: ${volume.toStringAsFixed(2)} cm³';
     });
   }
 
@@ -70,15 +81,6 @@ class _HitungPiramidPageState extends State<HitungPiramidPage> {
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: const InputDecoration(
                 labelText: 'Tinggi piramid (cm)',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _sisiController,
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(
-                labelText: 'Tinggi sisi segitiga (cm)',
                 border: OutlineInputBorder(),
               ),
             ),

@@ -17,44 +17,110 @@ class _PenjumlahanPenguranganPageState
   final TextEditingController _secondController = TextEditingController();
   String _result = '';
 
+  _DecimalNumber? _parseDecimal(String text) {
+    final normalized = text.replaceAll(',', '.').trim();
+    final match = RegExp(r'^([+-]?)(\d+)(?:\.(\d+))?$').firstMatch(normalized);
+    if (match == null) return null;
+
+    final sign = match.group(1) == '-' ? -1 : 1;
+    final intPart = match.group(2) ?? '0';
+    final fracPart = match.group(3) ?? '';
+    final digits = '$intPart$fracPart';
+
+    var value = BigInt.parse(digits);
+    if (sign < 0) value = -value;
+    return _DecimalNumber(value: value, scale: fracPart.length).normalized();
+  }
+
+  BigInt _pow10(int n) => BigInt.from(10).pow(n);
+
+  _DecimalNumber _addDecimal(_DecimalNumber a, _DecimalNumber b) {
+    final scale = a.scale > b.scale ? a.scale : b.scale;
+    final aScaled = a.value * _pow10(scale - a.scale);
+    final bScaled = b.value * _pow10(scale - b.scale);
+    return _DecimalNumber(value: aScaled + bScaled, scale: scale).normalized();
+  }
+
+  _DecimalNumber _subDecimal(_DecimalNumber a, _DecimalNumber b) {
+    final scale = a.scale > b.scale ? a.scale : b.scale;
+    final aScaled = a.value * _pow10(scale - a.scale);
+    final bScaled = b.value * _pow10(scale - b.scale);
+    return _DecimalNumber(value: aScaled - bScaled, scale: scale).normalized();
+  }
+
+  _DecimalNumber _mulDecimal(_DecimalNumber a, _DecimalNumber b) {
+    return _DecimalNumber(
+      value: a.value * b.value,
+      scale: a.scale + b.scale,
+    ).normalized();
+  }
+
+  _DecimalNumber _divDecimal(
+    _DecimalNumber a,
+    _DecimalNumber b, {
+    int precision = 30,
+  }) {
+    final numerator = a.value * _pow10(b.scale);
+    final denominator = b.value * _pow10(a.scale);
+
+    final denAbs = denominator.abs();
+    final scaledNum = numerator.abs() * _pow10(precision);
+    var quotient = scaledNum ~/ denAbs;
+
+    final negative = (numerator.isNegative && !denominator.isNegative) ||
+        (!numerator.isNegative && denominator.isNegative);
+    if (negative) quotient = -quotient;
+
+    return _DecimalNumber(value: quotient, scale: precision).normalized();
+  }
+
   void _calculate(String operator) {
     setState(() {
-      final a = double.tryParse(_firstController.text);
-      final b = double.tryParse(_secondController.text);
+      final firstText = _firstController.text.trim();
+      final secondText = _secondController.text.trim();
+
+      if (firstText.isEmpty || secondText.isEmpty) {
+        _result = 'Input tidak valid. Masukkan angka yang benar.';
+        return;
+      }
+
+      final a = _parseDecimal(firstText);
+      final b = _parseDecimal(secondText);
 
       if (a == null || b == null) {
         _result = 'Input tidak valid. Masukkan angka yang benar.';
         return;
       }
 
-      double value;
+      _DecimalNumber value;
       String opText;
       switch (operator) {
         case '+':
-          value = a + b;
+          value = _addDecimal(a, b);
           opText = 'Penjumlahan';
           break;
         case '-':
-          value = a - b;
+          value = _subDecimal(a, b);
           opText = 'Pengurangan';
           break;
         case '×':
-          value = a * b;
+          value = _mulDecimal(a, b);
           opText = 'Perkalian';
           break;
         case '÷':
-          if (b == 0) {
+          if (b.value == BigInt.zero) {
             _result = 'Tidak bisa membagi dengan 0.';
             return;
           }
-          value = a / b;
+          value = _divDecimal(a, b);
           opText = 'Pembagian';
           break;
         default:
           _result = 'Operator tidak dikenal.';
           return;
       }
-      _result = '$opText: $a $operator $b = $value';
+
+      _result = '$opText: $firstText $operator $secondText = ${value.format()}';
     });
   }
 
@@ -138,5 +204,34 @@ class _PenjumlahanPenguranganPageState
         ),
       ),
     );
+  }
+}
+
+class _DecimalNumber {
+  final BigInt value;
+  final int scale;
+
+  const _DecimalNumber({required this.value, required this.scale});
+
+  _DecimalNumber normalized() {
+    var v = value;
+    var s = scale;
+    while (s > 0 && v % BigInt.from(10) == BigInt.zero) {
+      v ~/= BigInt.from(10);
+      s--;
+    }
+    return _DecimalNumber(value: v, scale: s);
+  }
+
+  String format() {
+    if (scale == 0) return value.toString();
+
+    final isNegative = value.isNegative;
+    final absValue = value.abs();
+    final raw = absValue.toString().padLeft(scale + 1, '0');
+    final intPart = raw.substring(0, raw.length - scale);
+    final fracPart = raw.substring(raw.length - scale);
+    final sign = isNegative ? '-' : '';
+    return '$sign$intPart.$fracPart';
   }
 }

@@ -35,32 +35,49 @@ class _JenisBilanganPageState extends State<JenisBilanganPage> {
       _parityResult = '';
       _decimalResult = '';
 
-      String inputText = _controller.text;
+      final inputText = _controller.text.trim();
 
       if (inputText.isEmpty) {
         _result = 'Masukkan angka terlebih dahulu!';
         return;
       }
 
-      double? inputValue = double.tryParse(inputText);
-      if (inputValue == null) {
-        _result = 'Input tidak valid!';
-        return;
-      }
+      final isDecimalInput = inputText.contains('.') || inputText.contains(',');
 
-      if (inputValue % 1 != 0) {
-        _decimalResult = '$inputValue adalah bilangan Desimal';
+      if (isDecimalInput) {
+        final decimalText = inputText.replaceAll(',', '.');
+        final inputValue = double.tryParse(decimalText);
+        if (inputValue == null) {
+          _result = 'Input tidak valid!';
+          return;
+        }
+
+        _decimalResult = '$inputText adalah bilangan Desimal';
         _parityResult = 'Ganjil/Genap hanya berlaku untuk bilangan bulat';
         _primeResult = 'Bilangan prima hanya berlaku untuk bilangan bulat';
         return;
       }
 
-      final number = inputValue.toInt();
-      _decimalResult = '$number bukan bilangan Desimal';
-      _parityResult = '$number adalah bilangan ${_getParity(number)}';
+      final bigIntValue = BigInt.tryParse(inputText);
+      if (bigIntValue == null) {
+        _result = 'Input tidak valid!';
+        return;
+      }
+
+      _decimalResult = '$inputText bukan bilangan Desimal';
+      _parityResult =
+          '$inputText adalah bilangan ${bigIntValue.isEven ? 'Genap' : 'Ganjil'}';
+
+      final number = int.tryParse(inputText);
+      if (number == null) {
+        _primeResult =
+            'Bilangan prima untuk angka sangat besar tidak didukung pada menu ini';
+        return;
+      }
+
       _primeResult = _isPrime(number)
-          ? '$number adalah bilangan Prima'
-          : '$number bukan bilangan Prima';
+          ? '$inputText adalah bilangan Prima'
+          : '$inputText bukan bilangan Prima';
     });
   }
 
